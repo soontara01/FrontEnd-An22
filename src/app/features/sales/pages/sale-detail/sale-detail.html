@@ -68,6 +68,15 @@
               }
             </div>
           }
+          @if (s.noPromotions) {
+            <div>
+              <span class="text-muted">ขายราคาเต็ม</span>
+              ไม่ใช้โปรโมชั่น — {{ s.noPromotionReason }}
+              @if (s.noPromotionBy) {
+                <span class="text-muted small">(โดย {{ s.noPromotionBy }})</span>
+              }
+            </div>
+          }
           @if (s.status === 'cancelled' && s.voidedAt) {
             <div class="voided">
               <span class="text-muted">ยกเลิกเมื่อ</span>

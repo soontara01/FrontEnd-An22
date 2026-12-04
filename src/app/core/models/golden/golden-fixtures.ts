@@ -50,6 +50,8 @@ export interface PriceCartFixture {
     billManualDiscount: ManualDiscount | null;
     /** Promotions the cashier chose, newest first */
     promotionChoices: number[];
+    /** ขายราคาเต็ม: no promotion on this bill (E60) */
+    noPromotions: boolean;
     /** Checkout's manual-discount rule (`manualDiscountError()`) */
     manualDiscountRule: { reason: string; isAdmin: boolean; maxPercent: number };
   };
@@ -173,6 +175,7 @@ interface CartCase {
   freeSerials?: FreeSerial[];
   billManualDiscount?: ManualDiscount | null;
   promotionChoices?: number[];
+  noPromotions?: boolean;
   manualDiscountRule?: PriceCartFixture['input']['manualDiscountRule'];
 }
 
@@ -322,6 +325,36 @@ const CART_CASES: CartCase[] = [
       billPromo(3, { priority: 1 }),
     ],
     promotionChoices: [3],
+  },
+  {
+    name: 'no promotions (E60): item discount, free goods and bill discount all left out',
+    items: [item(1, 2)],
+    products: [product(1, { currentPrice: 1000 }), product(9, { stock: 10 })],
+    promotions: [
+      promo(1, { priority: 9, stackable: true, discount: percent(10) }),
+      freePromo(2, { priority: 5, stackable: true }),
+      billPromo(3, { priority: 1 }),
+    ],
+    noPromotions: true,
+  },
+  {
+    name: 'no promotions (E60): cashier choices ignored, nothing to choose from',
+    items: [item(1)],
+    products: [product(1, { currentPrice: 1000 })],
+    promotions: [
+      promo(1, { priority: 9, discount: percent(50) }),
+      promo(2, { priority: 5, discount: percent(10) }),
+    ],
+    promotionChoices: [2],
+    noPromotions: true,
+  },
+  {
+    name: 'no promotions (E60): manual discounts still apply on the full price',
+    items: [item(1, 1, { manualDiscount: { kind: 'percent', value: 5 } })],
+    products: [product(1, { currentPrice: 1000 })],
+    promotions: [promo(1, { discount: percent(10) })],
+    billManualDiscount: { kind: 'amount', value: 50 },
+    noPromotions: true,
   },
   {
     name: 'disabled / expired / not started / out of scope ignored; category scope covers children',
@@ -568,7 +601,15 @@ function priceCartFixture(c: CartCase): PriceCartFixture {
   const billManualDiscount = c.billManualDiscount ?? null;
   const manualDiscountRule = c.manualDiscountRule ?? STAFF;
   const promotionChoices = c.promotionChoices ?? [];
-  const cart = priceCart(c.items, context, freeSerials, billManualDiscount, promotionChoices);
+  const noPromotions = c.noPromotions ?? false;
+  const cart = priceCart(
+    c.items,
+    context,
+    freeSerials,
+    billManualDiscount,
+    promotionChoices,
+    noPromotions,
+  );
   return {
     name: c.name,
     input: {
@@ -577,6 +618,7 @@ function priceCartFixture(c: CartCase): PriceCartFixture {
       freeSerials,
       billManualDiscount,
       promotionChoices,
+      noPromotions,
       manualDiscountRule,
     },
     expected: {

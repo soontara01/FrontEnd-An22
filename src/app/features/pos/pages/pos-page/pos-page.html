@@ -387,6 +387,24 @@
               <div class="text-muted small">เหตุผล: {{ store.manualReason() }}</div>
             }
           }
+          @if (store.noPromotions()) {
+            <div class="no-promo small">
+              <div>
+                <mat-icon inline>block</mat-icon> ขายราคาเต็ม — ไม่ใช้โปรโมชั่น
+                @if (store.noPromotionReason()) {
+                  <div class="text-muted">เหตุผล: {{ store.noPromotionReason() }}</div>
+                }
+              </div>
+              <button mat-button type="button" (click)="store.setNoPromotions(null)">
+                ใช้โปรตามปกติ
+              </button>
+            </div>
+          } @else if (store.hasPromotions()) {
+            <button mat-button type="button" class="bill-discount" (click)="noPromotions()">
+              <mat-icon>block</mat-icon>
+              ไม่ใช้โปรทั้งบิล
+            </button>
+          }
           @if (cart().lines.length) {
             <button mat-button type="button" class="bill-discount" (click)="billDiscount()">
               <mat-icon>percent</mat-icon>
@@ -408,6 +426,9 @@
           <div class="issue error"><mat-icon inline>error</mat-icon> {{ issue.message }}</div>
         }
         @if (store.manualProblem(); as message) {
+          <div class="issue error"><mat-icon inline>error</mat-icon> {{ message }}</div>
+        }
+        @if (store.noPromotionProblem(); as message) {
           <div class="issue error"><mat-icon inline>error</mat-icon> {{ message }}</div>
         }
         @for (issue of warnings(); track $index) {

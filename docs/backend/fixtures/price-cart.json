@@ -92,6 +92,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -243,6 +244,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -441,6 +443,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -694,6 +697,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -849,6 +853,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -1004,6 +1009,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -1159,6 +1165,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -1366,6 +1373,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -1573,6 +1581,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -1780,6 +1789,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [2],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -1994,6 +2004,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [2],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -2224,6 +2235,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [3],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -2405,6 +2417,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [99, 2],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -2612,6 +2625,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [3, 2],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -2793,6 +2807,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [100002],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -3000,6 +3015,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [3],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -3046,6 +3062,591 @@
       },
       "cartError": null,
       "manualDiscountError": null
+    }
+  },
+  {
+    "name": "no promotions (E60): item discount, free goods and bill discount all left out",
+    "input": {
+      "items": [
+        {
+          "productId": 1,
+          "factor": 1,
+          "qty": 2,
+          "serial": null,
+          "manualDiscount": null
+        }
+      ],
+      "context": {
+        "products": [
+          {
+            "shortName": "สินค้า 1",
+            "categoryId": 3,
+            "categoryPath": "",
+            "unit": "ชิ้น",
+            "barcode": "",
+            "packUnits": [],
+            "brand": "",
+            "model": "",
+            "itemType": "stock",
+            "imageUrl": "",
+            "vatType": "vat7",
+            "cost": 0,
+            "avgCost": 0,
+            "currentPrice": 1000,
+            "stock": 100,
+            "minStock": 0,
+            "maxStock": 0,
+            "suppliers": [],
+            "warrantyMonths": 0,
+            "serialControl": false,
+            "serialPrefix": "",
+            "serialLength": null,
+            "saleStatus": "active",
+            "id": 1,
+            "sku": "SKU-1",
+            "name": "สินค้า 1"
+          },
+          {
+            "shortName": "สินค้า 9",
+            "categoryId": 3,
+            "categoryPath": "",
+            "unit": "ชิ้น",
+            "barcode": "",
+            "packUnits": [],
+            "brand": "",
+            "model": "",
+            "itemType": "stock",
+            "imageUrl": "",
+            "vatType": "vat7",
+            "cost": 0,
+            "avgCost": 0,
+            "currentPrice": 107,
+            "stock": 10,
+            "minStock": 0,
+            "maxStock": 0,
+            "suppliers": [],
+            "warrantyMonths": 0,
+            "serialControl": false,
+            "serialPrefix": "",
+            "serialLength": null,
+            "saleStatus": "active",
+            "id": 9,
+            "sku": "SKU-9",
+            "name": "สินค้า 9"
+          }
+        ],
+        "promotions": [
+          {
+            "note": "",
+            "type": "item_discount",
+            "endDate": null,
+            "enabled": true,
+            "priority": 9,
+            "stackable": true,
+            "scope": {
+              "all": true,
+              "productIds": [],
+              "categoryIds": []
+            },
+            "minQty": 1,
+            "minAmount": 0,
+            "discount": {
+              "kind": "percent",
+              "value": 10,
+              "maxDiscount": null
+            },
+            "freeGoods": null,
+            "branchIds": [],
+            "id": 1,
+            "code": "P1",
+            "name": "โปร 1",
+            "startDate": "2026-10-01"
+          },
+          {
+            "note": "",
+            "type": "free_goods",
+            "endDate": null,
+            "enabled": true,
+            "priority": 5,
+            "stackable": true,
+            "scope": {
+              "all": true,
+              "productIds": [],
+              "categoryIds": []
+            },
+            "minQty": 2,
+            "minAmount": 0,
+            "discount": null,
+            "freeGoods": {
+              "items": [
+                {
+                  "productId": 9,
+                  "qty": 1
+                }
+              ],
+              "repeat": true,
+              "maxSets": null
+            },
+            "branchIds": [],
+            "id": 2,
+            "code": "P2",
+            "name": "โปร 2",
+            "startDate": "2026-10-01"
+          },
+          {
+            "note": "",
+            "type": "bill_discount",
+            "endDate": null,
+            "enabled": true,
+            "priority": 1,
+            "stackable": false,
+            "scope": {
+              "all": true,
+              "productIds": [],
+              "categoryIds": []
+            },
+            "minQty": 0,
+            "minAmount": 1000,
+            "discount": {
+              "kind": "amount",
+              "value": 100,
+              "maxDiscount": null
+            },
+            "freeGoods": null,
+            "branchIds": [],
+            "id": 3,
+            "code": "P3",
+            "name": "โปร 3",
+            "startDate": "2026-10-01"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "code": "IT",
+            "name": "ไอที",
+            "parentId": null,
+            "level": 1,
+            "active": true,
+            "productCount": 0
+          },
+          {
+            "id": 2,
+            "code": "IT-A",
+            "name": "อุปกรณ์",
+            "parentId": 1,
+            "level": 2,
+            "active": true,
+            "productCount": 0
+          },
+          {
+            "id": 3,
+            "code": "IT-A-M",
+            "name": "เมาส์",
+            "parentId": 2,
+            "level": 3,
+            "active": true,
+            "productCount": 0
+          }
+        ],
+        "date": "2026-10-04",
+        "vatRegistered": true,
+        "branchId": 1
+      },
+      "freeSerials": [],
+      "billManualDiscount": null,
+      "promotionChoices": [],
+      "noPromotions": true,
+      "manualDiscountRule": {
+        "reason": "ลูกค้าประจำ",
+        "isAdmin": false,
+        "maxPercent": 5
+      }
+    },
+    "expected": {
+      "cart": {
+        "lines": [
+          {
+            "productId": 1,
+            "sku": "SKU-1",
+            "name": "สินค้า 1",
+            "shortName": "สินค้า 1",
+            "unit": "ชิ้น",
+            "factor": 1,
+            "vatType": "vat7",
+            "itemType": "stock",
+            "warrantyMonths": 0,
+            "qty": 2,
+            "unitPrice": 1000,
+            "listPrice": 1000,
+            "itemDiscount": 0,
+            "billDiscount": 0,
+            "manualDiscount": 0,
+            "amount": 2000,
+            "vat": 130.84,
+            "promotionIds": [],
+            "freeOfPromotionId": null,
+            "serial": null,
+            "cartIndex": 0
+          }
+        ],
+        "subtotal": 2000,
+        "itemDiscount": 0,
+        "billDiscount": 0,
+        "manualDiscount": 0,
+        "manualBillDiscount": 0,
+        "total": 2000,
+        "vat": 130.84,
+        "billPromotionIds": [],
+        "itemCount": 2,
+        "issues": []
+      },
+      "cartError": null,
+      "manualDiscountError": null
+    }
+  },
+  {
+    "name": "no promotions (E60): cashier choices ignored, nothing to choose from",
+    "input": {
+      "items": [
+        {
+          "productId": 1,
+          "factor": 1,
+          "qty": 1,
+          "serial": null,
+          "manualDiscount": null
+        }
+      ],
+      "context": {
+        "products": [
+          {
+            "shortName": "สินค้า 1",
+            "categoryId": 3,
+            "categoryPath": "",
+            "unit": "ชิ้น",
+            "barcode": "",
+            "packUnits": [],
+            "brand": "",
+            "model": "",
+            "itemType": "stock",
+            "imageUrl": "",
+            "vatType": "vat7",
+            "cost": 0,
+            "avgCost": 0,
+            "currentPrice": 1000,
+            "stock": 100,
+            "minStock": 0,
+            "maxStock": 0,
+            "suppliers": [],
+            "warrantyMonths": 0,
+            "serialControl": false,
+            "serialPrefix": "",
+            "serialLength": null,
+            "saleStatus": "active",
+            "id": 1,
+            "sku": "SKU-1",
+            "name": "สินค้า 1"
+          }
+        ],
+        "promotions": [
+          {
+            "note": "",
+            "type": "item_discount",
+            "endDate": null,
+            "enabled": true,
+            "priority": 9,
+            "stackable": false,
+            "scope": {
+              "all": true,
+              "productIds": [],
+              "categoryIds": []
+            },
+            "minQty": 1,
+            "minAmount": 0,
+            "discount": {
+              "kind": "percent",
+              "value": 50,
+              "maxDiscount": null
+            },
+            "freeGoods": null,
+            "branchIds": [],
+            "id": 1,
+            "code": "P1",
+            "name": "โปร 1",
+            "startDate": "2026-10-01"
+          },
+          {
+            "note": "",
+            "type": "item_discount",
+            "endDate": null,
+            "enabled": true,
+            "priority": 5,
+            "stackable": false,
+            "scope": {
+              "all": true,
+              "productIds": [],
+              "categoryIds": []
+            },
+            "minQty": 1,
+            "minAmount": 0,
+            "discount": {
+              "kind": "percent",
+              "value": 10,
+              "maxDiscount": null
+            },
+            "freeGoods": null,
+            "branchIds": [],
+            "id": 2,
+            "code": "P2",
+            "name": "โปร 2",
+            "startDate": "2026-10-01"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "code": "IT",
+            "name": "ไอที",
+            "parentId": null,
+            "level": 1,
+            "active": true,
+            "productCount": 0
+          },
+          {
+            "id": 2,
+            "code": "IT-A",
+            "name": "อุปกรณ์",
+            "parentId": 1,
+            "level": 2,
+            "active": true,
+            "productCount": 0
+          },
+          {
+            "id": 3,
+            "code": "IT-A-M",
+            "name": "เมาส์",
+            "parentId": 2,
+            "level": 3,
+            "active": true,
+            "productCount": 0
+          }
+        ],
+        "date": "2026-10-04",
+        "vatRegistered": true,
+        "branchId": 1
+      },
+      "freeSerials": [],
+      "billManualDiscount": null,
+      "promotionChoices": [2],
+      "noPromotions": true,
+      "manualDiscountRule": {
+        "reason": "ลูกค้าประจำ",
+        "isAdmin": false,
+        "maxPercent": 5
+      }
+    },
+    "expected": {
+      "cart": {
+        "lines": [
+          {
+            "productId": 1,
+            "sku": "SKU-1",
+            "name": "สินค้า 1",
+            "shortName": "สินค้า 1",
+            "unit": "ชิ้น",
+            "factor": 1,
+            "vatType": "vat7",
+            "itemType": "stock",
+            "warrantyMonths": 0,
+            "qty": 1,
+            "unitPrice": 1000,
+            "listPrice": 1000,
+            "itemDiscount": 0,
+            "billDiscount": 0,
+            "manualDiscount": 0,
+            "amount": 1000,
+            "vat": 65.42,
+            "promotionIds": [],
+            "freeOfPromotionId": null,
+            "serial": null,
+            "cartIndex": 0
+          }
+        ],
+        "subtotal": 1000,
+        "itemDiscount": 0,
+        "billDiscount": 0,
+        "manualDiscount": 0,
+        "manualBillDiscount": 0,
+        "total": 1000,
+        "vat": 65.42,
+        "billPromotionIds": [],
+        "itemCount": 1,
+        "issues": []
+      },
+      "cartError": null,
+      "manualDiscountError": null
+    }
+  },
+  {
+    "name": "no promotions (E60): manual discounts still apply on the full price",
+    "input": {
+      "items": [
+        {
+          "productId": 1,
+          "factor": 1,
+          "qty": 1,
+          "serial": null,
+          "manualDiscount": {
+            "kind": "percent",
+            "value": 5
+          }
+        }
+      ],
+      "context": {
+        "products": [
+          {
+            "shortName": "สินค้า 1",
+            "categoryId": 3,
+            "categoryPath": "",
+            "unit": "ชิ้น",
+            "barcode": "",
+            "packUnits": [],
+            "brand": "",
+            "model": "",
+            "itemType": "stock",
+            "imageUrl": "",
+            "vatType": "vat7",
+            "cost": 0,
+            "avgCost": 0,
+            "currentPrice": 1000,
+            "stock": 100,
+            "minStock": 0,
+            "maxStock": 0,
+            "suppliers": [],
+            "warrantyMonths": 0,
+            "serialControl": false,
+            "serialPrefix": "",
+            "serialLength": null,
+            "saleStatus": "active",
+            "id": 1,
+            "sku": "SKU-1",
+            "name": "สินค้า 1"
+          }
+        ],
+        "promotions": [
+          {
+            "note": "",
+            "type": "item_discount",
+            "endDate": null,
+            "enabled": true,
+            "priority": 0,
+            "stackable": false,
+            "scope": {
+              "all": true,
+              "productIds": [],
+              "categoryIds": []
+            },
+            "minQty": 1,
+            "minAmount": 0,
+            "discount": {
+              "kind": "percent",
+              "value": 10,
+              "maxDiscount": null
+            },
+            "freeGoods": null,
+            "branchIds": [],
+            "id": 1,
+            "code": "P1",
+            "name": "โปร 1",
+            "startDate": "2026-10-01"
+          }
+        ],
+        "categories": [
+          {
+            "id": 1,
+            "code": "IT",
+            "name": "ไอที",
+            "parentId": null,
+            "level": 1,
+            "active": true,
+            "productCount": 0
+          },
+          {
+            "id": 2,
+            "code": "IT-A",
+            "name": "อุปกรณ์",
+            "parentId": 1,
+            "level": 2,
+            "active": true,
+            "productCount": 0
+          },
+          {
+            "id": 3,
+            "code": "IT-A-M",
+            "name": "เมาส์",
+            "parentId": 2,
+            "level": 3,
+            "active": true,
+            "productCount": 0
+          }
+        ],
+        "date": "2026-10-04",
+        "vatRegistered": true,
+        "branchId": 1
+      },
+      "freeSerials": [],
+      "billManualDiscount": {
+        "kind": "amount",
+        "value": 50
+      },
+      "promotionChoices": [],
+      "noPromotions": true,
+      "manualDiscountRule": {
+        "reason": "ลูกค้าประจำ",
+        "isAdmin": false,
+        "maxPercent": 5
+      }
+    },
+    "expected": {
+      "cart": {
+        "lines": [
+          {
+            "productId": 1,
+            "sku": "SKU-1",
+            "name": "สินค้า 1",
+            "shortName": "สินค้า 1",
+            "unit": "ชิ้น",
+            "factor": 1,
+            "vatType": "vat7",
+            "itemType": "stock",
+            "warrantyMonths": 0,
+            "qty": 1,
+            "unitPrice": 1000,
+            "listPrice": 1000,
+            "itemDiscount": 0,
+            "billDiscount": 0,
+            "manualDiscount": 100,
+            "amount": 900,
+            "vat": 58.88,
+            "promotionIds": [],
+            "freeOfPromotionId": null,
+            "serial": null,
+            "cartIndex": 0
+          }
+        ],
+        "subtotal": 1000,
+        "itemDiscount": 0,
+        "billDiscount": 0,
+        "manualDiscount": 100,
+        "manualBillDiscount": 50,
+        "total": 900,
+        "vat": 58.88,
+        "billPromotionIds": [],
+        "itemCount": 1,
+        "issues": []
+      },
+      "cartError": null,
+      "manualDiscountError": "ส่วนลดพิเศษ SKU-1 เกิน 5% — ให้ผู้ดูแลระบบทำรายการ"
     }
   },
   {
@@ -3259,6 +3860,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -3447,6 +4049,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -3658,6 +4261,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -3869,6 +4473,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -4106,6 +4711,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -4320,6 +4926,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -4538,6 +5145,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -4779,6 +5387,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -5037,6 +5646,7 @@
       ],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -5264,6 +5874,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -5445,6 +6056,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -5652,6 +6264,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -5877,6 +6490,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -6219,6 +6833,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -6451,6 +7066,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -6623,6 +7239,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": true,
@@ -6842,6 +7459,7 @@
         "value": 100
       },
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": true,
@@ -6996,6 +7614,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": true,
@@ -7127,6 +7746,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -7265,6 +7885,7 @@
         "value": 1.234
       },
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -7403,6 +8024,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": true,
@@ -7568,6 +8190,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": true,
@@ -7699,6 +8322,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -7830,6 +8454,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": false,
@@ -7961,6 +8586,7 @@
       "freeSerials": [],
       "billManualDiscount": null,
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": " ",
         "isAdmin": false,
@@ -8283,6 +8909,7 @@
         "value": 2
       },
       "promotionChoices": [],
+      "noPromotions": false,
       "manualDiscountRule": {
         "reason": "ลูกค้าประจำ",
         "isAdmin": true,

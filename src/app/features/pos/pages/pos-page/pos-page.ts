@@ -68,6 +68,10 @@ import {
   DiscountDialogData,
   DiscountDialogResult,
 } from '../../dialogs/discount-dialog/discount-dialog';
+import {
+  NoPromotionDialog,
+  NoPromotionDialogData,
+} from '../../dialogs/no-promotion-dialog/no-promotion-dialog';
 import { PaymentDialog, PaymentResult } from '../../dialogs/payment-dialog/payment-dialog';
 import {
   SerialPickData,
@@ -451,6 +455,21 @@ export default class PosPage {
       },
       (discount) => this.store.setLineDiscount(index, discount),
     );
+  }
+
+  /** ขายราคาเต็ม (E60): the whole bill without promotions, with a reason. */
+  protected noPromotions(): void {
+    this.dialog
+      .open<NoPromotionDialog, NoPromotionDialogData, string>(NoPromotionDialog, {
+        data: { total: this.cart().total, fullTotal: this.store.fullPriceTotal() },
+        width: '440px',
+        maxWidth: '95vw',
+      })
+      .afterClosed()
+      .subscribe((reason) => {
+        if (reason) this.store.setNoPromotions(reason);
+        this.focusScan();
+      });
   }
 
   /** Manual discount on the whole bill, on what is left after line manual discounts. */

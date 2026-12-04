@@ -3,6 +3,7 @@ import {
   PricingContext,
   cartError,
   manualDiscountError,
+  noPromotionError,
   priceCart,
   promotionConflicts,
 } from './pos-pricing.model';
@@ -399,6 +400,37 @@ describe('priceCart – promotions chosen at the POS', () => {
     const cart = priceCart([item(1, 2)], ctx(products, promos), [], null, [2]);
     expect(cart.total).toBe(2000);
     expect(cart.lines.map((l) => l.freeOfPromotionId)).toEqual([null, 2]);
+  });
+});
+
+describe('priceCart – no promotions (ขายราคาเต็ม, E60)', () => {
+  const pct = (value: number) => ({ kind: 'percent' as const, value, maxDiscount: null });
+  const products = [product(1, { currentPrice: 1000 }), product(9)];
+  const promos = [
+    promo(1, { priority: 9, discount: pct(50) }),
+    promo(2, { priority: 5, discount: pct(10) }),
+    freePromo(3, { priority: 1, stackable: true }),
+    billPromo(4, { minAmount: 100 }),
+  ];
+
+  it('prices every line at list price, without free goods or a bill discount', () => {
+    const cart = priceCart([item(1, 2)], ctx(products, promos), [], null, [2], true);
+    expect(cart.total).toBe(2000);
+    expect(cart.itemDiscount).toBe(0);
+    expect(cart.billDiscount).toBe(0);
+    expect(cart.billPromotionIds).toEqual([]);
+    expect(cart.lines.map((l) => l.promotionIds)).toEqual([[]]);
+  });
+
+  it('offers no promotion to choose from', () => {
+    expect(promotionConflicts([item(1, 2)], ctx(products, promos)).length).toBeGreaterThan(0);
+    expect(promotionConflicts([item(1, 2)], ctx(products, promos), [], true)).toEqual([]);
+  });
+
+  it('needs a reason', () => {
+    expect(noPromotionError(true, '  ')).toBe('กรุณาระบุเหตุผลที่ไม่ใช้โปรโมชั่น');
+    expect(noPromotionError(true, 'ลูกค้าขอ')).toBeNull();
+    expect(noPromotionError(false, '')).toBeNull();
   });
 });
 

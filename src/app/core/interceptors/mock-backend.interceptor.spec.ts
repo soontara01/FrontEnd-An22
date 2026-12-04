@@ -798,6 +798,39 @@ describe('mockBackendInterceptor – POS sales', () => {
     expect(sale.lines[0].promotionIds).toEqual([created.id]);
   });
 
+  it('sells at full price without promotions, with a reason (E60)', async () => {
+    const body = {
+      items: [item(MOUSE)],
+      freeSerials: [],
+      payments: [pay(CASH, 590)],
+      customer: '',
+      expectedTotal: 590,
+      noPromotions: true,
+    };
+    expect(await errorOf(post<Sale>('sales', body))).toBe('กรุณาระบุเหตุผลที่ไม่ใช้โปรโมชั่น');
+    expect(await errorOf(post<Sale>('sales', { ...body, noPromotions: false }))).toBe(
+      'ราคาหรือโปรโมชั่นมีการเปลี่ยนแปลง กรุณาตรวจสอบบิลอีกครั้ง',
+    );
+    const sale = await post<Sale>('sales', {
+      ...body,
+      noPromotionReason: ' ลูกค้าขอใบเสร็จราคาเต็ม ',
+    });
+    expect(sale).toMatchObject({
+      total: 590,
+      itemDiscount: 0,
+      billDiscount: 0,
+      noPromotions: true,
+      noPromotionReason: 'ลูกค้าขอใบเสร็จราคาเต็ม',
+      noPromotionBy: expect.any(String),
+    });
+    expect(sale.lines.every((l) => !l.promotionIds.length)).toBe(true);
+    const events = await get<AuditEvent[]>('audit-log?action=sale_no_promotion');
+    expect(events[0]).toMatchObject({
+      ref: { kind: 'sale', id: sale.id, label: sale.orderNo },
+      detail: 'ลูกค้าขอใบเสร็จราคาเต็ม',
+    });
+  });
+
   it('rejects the sale without changing anything when a check fails', async () => {
     expect(await errorOf(sell([item(MOUSE)], 590, [pay(CASH, 590)]))).toBe(
       'ราคาหรือโปรโมชั่นมีการเปลี่ยนแปลง กรุณาตรวจสอบบิลอีกครั้ง',
@@ -1734,6 +1767,8 @@ describe('mockBackendInterceptor – shifts', () => {
       billManual: null,
       manualReason: '',
       promotionChoices: [3],
+      noPromotions: false,
+      noPromotionReason: '',
       total: 531,
     };
     expect(await call<HeldBill[]>('GET', 'pos/held-bills')).toEqual([]);
