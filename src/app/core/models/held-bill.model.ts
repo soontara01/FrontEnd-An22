@@ -20,6 +20,9 @@ export interface HeldBill {
   manualReason?: string;
   /** Promotions chosen at the POS, newest first (missing in bills parked before it existed) */
   promotionChoices?: number[];
+  /** Sold at full price + its reason (E60; missing in bills parked before it existed) */
+  noPromotions?: boolean;
+  noPromotionReason?: string;
   /** Total when parked (display only; re-priced on resume) */
   total: number;
 }

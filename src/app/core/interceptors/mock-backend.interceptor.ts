@@ -180,6 +180,7 @@ import {
   priceCart,
   PricedCart,
   manualDiscountError,
+  noPromotionError,
   voidError,
   VoidPayload,
   saleDay,
@@ -2082,6 +2083,14 @@ function recordAudit(
         branchId: sale.branchId ?? here,
         ref: { kind: 'sale', id: sale.id, label: sale.orderNo },
         detail: `${auditBaht(sale.manualDiscount)} — ${sale.manualDiscountReason}`,
+      });
+    }
+    if (sale.noPromotions) {
+      add({
+        action: 'sale_no_promotion',
+        branchId: sale.branchId ?? here,
+        ref: { kind: 'sale', id: sale.id, label: sale.orderNo },
+        detail: sale.noPromotionReason,
       });
     }
   } else if ((m = /^sales\/(\d+)\/(void|credit-notes|tax-invoice\/reissue)$/.exec(path))) {
@@ -4061,6 +4070,7 @@ function serverPricedCart(body: SalePayload, db: MockDb): PricedCart {
     body.freeSerials ?? [],
     body.billManualDiscount ?? null,
     body.promotionChoices ?? [],
+    body.noPromotions === true,
   );
 }
 
@@ -4093,6 +4103,10 @@ function checkout(body: SalePayload, db: MockDb): Observable<HttpResponse<unknow
     maxPercent: db.storeInfo.manualDiscountMaxPercent,
   });
   if (manualProblem) return error(400, manualProblem);
+  const noPromotions = body.noPromotions === true;
+  const noPromotionReason = (body.noPromotionReason ?? '').trim();
+  const noPromotionProblem = noPromotionError(noPromotions, noPromotionReason);
+  if (noPromotionProblem) return error(400, noPromotionProblem);
   for (const line of cart.lines) {
     if (!line.serial) continue;
     const problem = serialHereProblem(db, line.serial, line.productId, line.sku, 'ขาย');
@@ -4148,6 +4162,9 @@ function checkout(body: SalePayload, db: MockDb): Observable<HttpResponse<unknow
     manualDiscount: cart.manualDiscount,
     manualDiscountReason: cart.manualDiscount > 0 ? manualReason : '',
     manualDiscountBy: cart.manualDiscount > 0 ? actorName() : '',
+    noPromotions,
+    noPromotionReason: noPromotions ? noPromotionReason : '',
+    noPromotionBy: noPromotions ? actorName() : '',
     shiftId: shift.shiftId,
     voidShiftId: null,
     branchId: stockBranch,
@@ -5509,6 +5526,8 @@ function handleHeldBills(
       billManual: body.billManual ?? null,
       manualReason: body.manualReason ?? '',
       promotionChoices: body.promotionChoices ?? [],
+      noPromotions: body.noPromotions === true,
+      noPromotionReason: body.noPromotionReason ?? '',
       total: Number(body.total) || 0,
       branchId,
       terminalId: terminalId!,

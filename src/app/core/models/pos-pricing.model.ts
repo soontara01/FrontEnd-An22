@@ -13,7 +13,9 @@ import type { CartItem, FreeSerial, ManualDiscount, SaleLine } from './sale.mode
  *    while everything applied so far and the candidate are stackable (a non-stackable one stops
  *    the rest). item_discount is eligible when the line has ≥ minQty base units; free_goods
  *    when its in-scope lines (at list price) reach one set. Discounts compound per base unit.
- *    The cashier may replace that walk's outcome (`promotionChoices`, see `selectPromotions()`).
+ *    The cashier may replace that walk's outcome (`promotionChoices`, see `selectPromotions()`),
+ *    or sell the whole bill at full price (`noPromotions`, E60): then no promotion applies at all
+ *    (steps 2–4) and the choices are ignored; manual discounts (6) still may be given.
  * 3. free goods per promotion over the lines that chose it: sets by pieces (minQty) or by the
  *    amount after item discounts (minAmount); `repeat` / `maxSets` limit them. Free lines are
  *    capped at the stock left (warning, not blocking).
@@ -194,8 +196,10 @@ export function priceCart(
   billManual: ManualDiscount | null = null,
   /** Promotions the cashier chose, newest first ([] = priority decides) */
   promotionChoices: readonly number[] = [],
+  /** ขายราคาเต็ม: no promotion applies to this bill (E60) */
+  noPromotions = false,
 ): PricedCart {
-  return evaluate(items, ctx, freeSerials, billManual, promotionChoices).cart;
+  return evaluate(items, ctx, freeSerials, billManual, promotionChoices, noPromotions).cart;
 }
 
 /** The choices the POS offers for this cart; lines with the same options share one choice. */
@@ -203,8 +207,9 @@ export function promotionConflicts(
   items: readonly CartItem[],
   ctx: PricingContext,
   promotionChoices: readonly number[] = [],
+  noPromotions = false,
 ): PromotionConflict[] {
-  return evaluate(items, ctx, [], null, promotionChoices).conflicts;
+  return evaluate(items, ctx, [], null, promotionChoices, noPromotions).conflicts;
 }
 
 function evaluate(
@@ -213,10 +218,11 @@ function evaluate(
   freeSerials: readonly FreeSerial[],
   billManual: ManualDiscount | null,
   promotionChoices: readonly number[],
+  noPromotions: boolean,
 ): { cart: PricedCart; conflicts: PromotionConflict[] } {
   const issues: CartIssue[] = [];
   const products = new Map(ctx.products.map((p) => [p.id, p]));
-  const active = ctx.promotions
+  const active = (noPromotions ? [] : ctx.promotions)
     .filter((p) => promotionStatus(p, ctx.date) === 'active' && inBranch(p, ctx.branchId))
     .sort(byPriority);
   const itemPromos = active.filter((p) => p.type !== 'bill_discount');
@@ -526,3 +532,11 @@ export function manualDiscountError(
 export const cartError = (cart: Pick<PricedCart, 'lines' | 'issues'>): string | null =>
   cart.issues.find((i) => i.blocking)?.message ??
   (cart.lines.length ? null : 'ยังไม่มีสินค้าในบิล');
+
+/**
+ * ขายราคาเต็ม (E60): any cashier may sell a bill without promotions, but a reason is required.
+ * Shared by the POS and the server (`POST /sales`).
+ */
+export function noPromotionError(noPromotions: boolean, reason: string): string | null {
+  return noPromotions && !reason.trim() ? 'กรุณาระบุเหตุผลที่ไม่ใช้โปรโมชั่น' : null;
+}

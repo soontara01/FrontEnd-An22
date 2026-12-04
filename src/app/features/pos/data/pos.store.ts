@@ -46,6 +46,7 @@ import {
   cartError,
   isFreeLine,
   manualDiscountError,
+  noPromotionError,
   priceCart,
   promotionConflicts,
   shiftBlocker,
@@ -107,6 +108,9 @@ export class PosStore {
   private readonly _manualReason = signal('');
   /** Promotions the cashier chose over the priority default, newest first */
   private readonly _promotionChoices = signal<number[]>([]);
+  /** ขายราคาเต็ม: no promotion on this bill (E60) + why */
+  private readonly _noPromotions = signal(false);
+  private readonly _noPromotionReason = signal('');
   /** Bills this device parked before E48, per company + branch (moved to the server on load). */
   private readonly oldHoldsKey = `pos.held.${this.auth.company()?.id ?? 0}.${this.auth.currentBranch()?.id ?? 0}`;
   /** Parked bills of this branch + terminal, from the server (E48). */
@@ -130,6 +134,9 @@ export class PosStore {
   readonly billManual = this._billManual.asReadonly();
   /** Why manual discounts are given (one reason per bill) */
   readonly manualReason = this._manualReason.asReadonly();
+  /** ขายราคาเต็ม — no promotion on this bill (E60) */
+  readonly noPromotions = this._noPromotions.asReadonly();
+  readonly noPromotionReason = this._noPromotionReason.asReadonly();
   readonly isAdmin = this.auth.isAdmin;
   /** Staff ceiling for manual discounts (% of a line after promotions) */
   readonly manualMaxPercent = computed(() => this._storeInfo()?.manualDiscountMaxPercent ?? 0);
@@ -162,7 +169,12 @@ export class PosStore {
 
   /** Promotions that exclude each other in this cart: the cashier may pick another option. */
   readonly conflicts = computed(() =>
-    promotionConflicts(this._items(), this.pricingContext(), this._promotionChoices()),
+    promotionConflicts(
+      this._items(),
+      this.pricingContext(),
+      this._promotionChoices(),
+      this._noPromotions(),
+    ),
   );
 
   private priceWith(choices: readonly number[]): PricedCart {
@@ -172,6 +184,7 @@ export class PosStore {
       this._freeSerials(),
       this._billManual(),
       choices,
+      this._noPromotions(),
     );
   }
 
@@ -190,6 +203,7 @@ export class PosStore {
       freeSerials: this._freeSerials(),
       billManualDiscount,
       promotionChoices: this._promotionChoices(),
+      noPromotions: this._noPromotions(),
     };
   });
   /** The server's answer and the request it answers (an older answer is never shown). */
@@ -223,6 +237,11 @@ export class PosStore {
       isAdmin: this.isAdmin(),
       maxPercent: this.manualMaxPercent(),
     }),
+  );
+
+  /** Missing reason for selling without promotions (null = fine or promotions apply). */
+  readonly noPromotionProblem = computed(() =>
+    noPromotionError(this._noPromotions(), this._noPromotionReason()),
   );
 
   /** Open shift of this terminal (null = none) */
@@ -286,7 +305,8 @@ export class PosStore {
       this.terminalProblem() ??
       this.shiftProblem() ??
       cartError(this.cart()) ??
-      this.manualProblem(),
+      this.manualProblem() ??
+      this.noPromotionProblem(),
   );
 
   readonly promotionName = computed(
@@ -475,6 +495,30 @@ export class PosStore {
     this._manualReason.set(reason);
   }
 
+  /** ขายราคาเต็ม (E60): `reason` = sell without any promotion, null = promotions apply again. */
+  setNoPromotions(reason: string | null): void {
+    this._noPromotions.set(reason !== null);
+    this._noPromotionReason.set(reason?.trim() ?? '');
+  }
+
+  /** Promotions give something on this bill now (discount or free goods) — "ไม่ใช้โปร" is offered. */
+  readonly hasPromotions = computed(() => {
+    const cart = this.cart();
+    return cart.itemDiscount > 0 || cart.billDiscount > 0 || cart.lines.some((l) => isFreeLine(l));
+  });
+
+  /** The bill's total at full price (what "ไม่ใช้โปรทั้งบิล" would charge). */
+  fullPriceTotal(): number {
+    return priceCart(
+      this._items(),
+      this.pricingContext(),
+      this._freeSerials(),
+      this._billManual(),
+      [],
+      true,
+    ).total;
+  }
+
   /** Picks one option of a conflict (it becomes the newest choice; older ones stay for other lines). */
   choosePromotion(option: readonly number[]): void {
     this._promotionChoices.update((ids) => [option[0], ...ids.filter((id) => id !== option[0])]);
@@ -533,6 +577,8 @@ export class PosStore {
     this._billManual.set(null);
     this._manualReason.set('');
     this._promotionChoices.set([]);
+    this._noPromotions.set(false);
+    this._noPromotionReason.set('');
   }
 
   /** Parks the current bill on the server and starts an empty one. */
@@ -569,6 +615,8 @@ export class PosStore {
           this._billManual.set(bill.billManual ?? null);
           this._manualReason.set(bill.manualReason ?? '');
           this._promotionChoices.set(bill.promotionChoices ?? []);
+          this._noPromotions.set(bill.noPromotions ?? false);
+          this._noPromotionReason.set(bill.noPromotionReason ?? '');
         },
         error: httpErrorShown,
       });
@@ -593,6 +641,8 @@ export class PosStore {
       billManual: this._billManual(),
       manualReason: this._manualReason(),
       promotionChoices: this._promotionChoices(),
+      noPromotions: this._noPromotions(),
+      noPromotionReason: this._noPromotionReason(),
       total: this.cart().total,
     };
   }
@@ -610,6 +660,8 @@ export class PosStore {
         billManualDiscount: this._billManual(),
         manualDiscountReason: this._manualReason().trim(),
         promotionChoices: this._promotionChoices(),
+        noPromotions: this._noPromotions(),
+        noPromotionReason: this._noPromotionReason(),
       })
       .pipe(
         tap({

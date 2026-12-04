@@ -15,6 +15,7 @@ spec `golden-fixtures.spec.ts` แดงทันทีถ้า JSON ไม่�
    input: { items: CartItem[], context: PricingContext, freeSerials: FreeSerial[],
             billManualDiscount: ManualDiscount | null,
             promotionChoices: number[],              // โปรที่แคชเชียร์เลือก ใหม่สุดก่อน (E51)
+            noPromotions: boolean,                   // ขายราคาเต็ม ไม่ใช้โปรทั้งบิล (E60)
             manualDiscountRule: { reason, isAdmin, maxPercent } },
    expected: { cart: PricedCart,
                cartError: string | null,                 // = 400 ตอน POST /sales

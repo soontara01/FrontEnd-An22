@@ -242,6 +242,55 @@ describe('PosStore', () => {
     });
   });
 
+  describe('selling at full price (E60)', () => {
+    beforeEach(() => {
+      api['promotions'].mockReturnValue(
+        of([
+          {
+            ...PROMOTION_DEFAULTS,
+            id: 1,
+            code: 'P1',
+            name: 'โปร 1',
+            startDate: '2026-01-01',
+            scope: { all: true, productIds: [], categoryIds: [] },
+            discount: { kind: 'percent', value: 10, maxDiscount: null },
+          } satisfies Promotion,
+        ]),
+      );
+      store.load();
+      store.add(1);
+    });
+
+    it('drops every promotion with a reason and sends it with the sale', () => {
+      expect(store.hasPromotions()).toBe(true);
+      expect(store.fullPriceTotal()).toBe(100);
+      store.setNoPromotions(' ลูกค้าขอ ');
+      expect(store.cart().total).toBe(100);
+      expect(store.blocker()).toBeNull();
+      store.checkout([]).subscribe();
+      expect(api['checkout']).toHaveBeenCalledWith(
+        expect.objectContaining({
+          noPromotions: true,
+          noPromotionReason: 'ลูกค้าขอ',
+          expectedTotal: 100,
+        }),
+      );
+      store.add(1);
+      expect(store.noPromotions()).toBe(false);
+      expect(store.cart().total).toBe(90);
+    });
+
+    it('turns promotions back on and keeps the choice on a parked bill', () => {
+      store.setNoPromotions('ลูกค้าขอ');
+      store.hold();
+      store.resume(store.holds()[0].id);
+      expect(store.noPromotionReason()).toBe('ลูกค้าขอ');
+      expect(store.cart().total).toBe(100);
+      store.setNoPromotions(null);
+      expect(store.cart().total).toBe(90);
+    });
+  });
+
   it('moves bills parked in localStorage before E48 up to the server once', () => {
     const old = {
       id: 'H1-old',
@@ -291,6 +340,8 @@ describe('PosStore', () => {
       billManualDiscount: null,
       manualDiscountReason: '',
       promotionChoices: [],
+      noPromotions: false,
+      noPromotionReason: '',
     });
     expect(result).toBe(sale);
     expect(store.lastSale()).toBe(sale);
@@ -331,6 +382,7 @@ describe('PosStore', () => {
         freeSerials: [],
         billManualDiscount: null,
         promotionChoices: [],
+        noPromotions: false,
       });
       expect(store.warnings()).toEqual([below]);
 

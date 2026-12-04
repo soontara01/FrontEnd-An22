@@ -11,6 +11,7 @@ export type AuditAction =
   | 'login_failed'
   | 'sale_void'
   | 'manual_discount'
+  | 'sale_no_promotion'
   | 'credit_note'
   | 'tax_invoice_reissue'
   | 'stock_out'
@@ -50,6 +51,7 @@ export const AUDIT_ACTION_LABEL: Record<AuditAction, string> = {
   login_failed: 'เข้าสู่ระบบไม่สำเร็จ',
   sale_void: 'ยกเลิกบิล',
   manual_discount: 'ส่วนลดพิเศษ',
+  sale_no_promotion: 'ขายไม่ใช้โปรโมชั่น',
   credit_note: 'ออกใบลดหนี้',
   tax_invoice_reissue: 'ยกเลิก-ออกใบกำกับภาษีใหม่',
   stock_out: 'ตัดสต็อกออก',

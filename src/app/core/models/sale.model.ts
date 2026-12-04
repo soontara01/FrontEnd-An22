@@ -138,6 +138,12 @@ export interface Sale {
   manualDiscountReason: string;
   /** Who gave it (server-set from the logged-in user) */
   manualDiscountBy: string;
+  /** Sold at full price: no promotion applied to this bill (E60) */
+  noPromotions: boolean;
+  /** Why no promotion was applied ('' = promotions applied normally) */
+  noPromotionReason: string;
+  /** Who chose it (server-set from the logged-in user) */
+  noPromotionBy: string;
   /** Shift the sale was made in (server-set; missing / null = no shift: before shifts or `requireShift` off) */
   shiftId?: number | null;
   /** Shift the void was made in — its money goes out of that drawer (server-set) */
@@ -187,6 +193,9 @@ export const SALE_DEFAULTS: Omit<
   manualDiscount: 0,
   manualDiscountReason: '',
   manualDiscountBy: '',
+  noPromotions: false,
+  noPromotionReason: '',
+  noPromotionBy: '',
 };
 
 /**
@@ -345,6 +354,10 @@ export interface SalePayload {
   manualDiscountReason?: string;
   /** Promotions the cashier chose over the priority default, newest first (missing = none) */
   promotionChoices?: number[];
+  /** ขายราคาเต็ม: no promotion applies to this bill (E60; missing = false) */
+  noPromotions?: boolean;
+  /** Required when `noPromotions` (`noPromotionError()`) */
+  noPromotionReason?: string;
 }
 
 /** Sold while the store was VAT-registered (snapshot on the bill / its credit notes; missing = yes). */
